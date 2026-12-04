@@ -1,0 +1,40 @@
+[Unit]
+Description=ducklingAI Services - Local AI Management Daemon for ducklingOS
+Documentation=https://github.com/The-duckling-Group/ducklingAI-Services
+After=network-online.target local-fs.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=ducklingai
+Group=ducklingai
+ExecStart=/usr/bin/ducklingai-services --config /etc/ducklingai/config.toml
+Restart=on-failure
+RestartSec=3
+
+# Runtime & state directories
+StateDirectory=ducklingai
+StateDirectoryMode=0750
+RuntimeDirectory=ducklingai
+RuntimeDirectoryMode=0750
+
+# Memory pressure & desktop responsiveness protection
+OOMScoreAdjust=200
+MemoryHigh=75%
+Nice=5
+IOSchedulingClass=best-effort
+IOSchedulingPriority=6
+
+# Security hardening
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+ReadWritePaths=/var/lib/ducklingai /run/ducklingai
+
+[Install]
+WantedBy=multi-user.target

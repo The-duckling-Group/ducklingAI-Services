@@ -1,0 +1,53 @@
+# ducklingAI Services Configuration (/etc/ducklingai/config.toml)
+
+[service]
+data_dir = "/var/lib/ducklingai"
+runtime_dir = "/run/ducklingai"
+models_dir = "/var/lib/ducklingai/models"
+log_level = "info"
+
+[ipc]
+# Primary local IPC for ducklingAI Bar and ducklingOS applications
+unix_socket_enabled = true
+unix_socket_path = "/run/ducklingai/ducklingai.sock"
+unix_socket_mode = 432 # 0660
+
+# Optional loopback-only HTTP interface (non-loopback addresses are rejected)
+http_enabled = false
+http_bind = "127.0.0.1:41937"
+max_request_body_bytes = 1048576
+
+[security]
+require_auth_token = true
+auth_token_path = "/run/ducklingai/auth.token"
+allowed_clients = ["ducklingai-bar", "ducklingos-settings", "ducklingai-cli"]
+enforce_client_allowlist = true
+require_explicit_auth_for_sensitive_ops = true
+
+[runtime]
+# Automatically unload Max-1-Small after 5 minutes of inactivity
+idle_unload_secs = 300
+idle_check_interval_secs = 15
+
+# Hardware & RAM protection (never freeze the ducklingOS desktop)
+min_available_ram_mb = 3200
+recommended_ram_mb = 6144
+reserve_system_ram_mb = 1024
+
+max_prompt_chars = 32768
+max_tokens_limit = 4096
+default_max_tokens = 512
+inference_timeout_secs = 120
+
+[backend]
+# Supported: "llama_cpp", "ollama", "mock"
+kind = "llama_cpp"
+llama_cpp_bin = "llama-server"
+llama_cpp_host = "127.0.0.1"
+llama_cpp_port = 41938
+llama_cpp_ctx_size = 4096
+# 0 = auto-select safe thread count leaving cores for the desktop UI
+llama_cpp_threads = 0
+llama_cpp_gpu_layers = 0
+llama_cpp_startup_timeout_secs = 45
+ollama_url = "http://127.0.0.1:11434"

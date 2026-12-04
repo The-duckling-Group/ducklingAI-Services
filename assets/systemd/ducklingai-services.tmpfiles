@@ -1,0 +1,3 @@
+d /var/lib/ducklingai 0750 ducklingai ducklingai -
+d /var/lib/ducklingai/models 0750 ducklingai ducklingai -
+d /run/ducklingai 0750 ducklingai ducklingai -

@@ -1,0 +1,17 @@
+post_install() {
+    systemd-sysusers ducklingai-services.conf
+    systemd-tmpfiles --create ducklingai-services.conf
+    systemctl enable ducklingai-services.service >/dev/null 2>&1 || true
+    echo "==> ducklingai-services wurde installiert und aktiviert."
+    echo "==> Zum sofortigen Starten: sudo systemctl start ducklingai-services.service"
+}
+
+post_upgrade() {
+    systemd-sysusers ducklingai-services.conf
+    systemd-tmpfiles --create ducklingai-services.conf
+    systemctl try-restart ducklingai-services.service >/dev/null 2>&1 || true
+}
+
+pre_remove() {
+    systemctl disable --now ducklingai-services.service >/dev/null 2>&1 || true
+}
